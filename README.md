@@ -1,5 +1,59 @@
 # ONCOMAX
 
+## Site settings
+
+Doctors, the booking email, and the 24/7 emergency number live in `src/config/site.ts`.
+
+### Doctor profiles
+
+Doctor profile content is in `src/config/doctor-profiles.ts`. Dr. Sravani
+Bhogaraju's approved portrait is `public/images/dr-sravani-bhogaraju.webp`;
+Dr. Kesha Abhishek's is `public/images/dr-kesha-abhishek.webp`; Dr. B. Arvind's
+is `public/images/dr-b-arvind.webp`; Dr. Karthik's is
+`public/images/dr-karthik.webp`. Replace any portrait only with an approved
+photograph. Additional doctor profiles can reuse the
+shared `DoctorProfile` component, then set `profileHref` and `image` on their
+entry in `src/config/site.ts` to link them from the homepage.
+Set `imageFraming` to `"head-and-shoulders"` for an elevated crop in the
+standard homepage portrait frame, as used for Dr. B. Arvind.
+
+Set `appointmentLink` in the profile data only when a direct booking URL has
+been verified. While it is `null`, profile buttons open the ONCOMAX request
+flow with that doctor selected, not an Omega Hospitals booking page. The
+visitor must send the prepared email; the form does not itself send or confirm
+an appointment.
+
+### Hero background video
+
+The homepage uses `public/videos/hero-oncomax.mp4` as a full-screen background
+behind the hero message. The video loops silently beneath a translucent light
+overlay; it pauses when a visitor opens booking or prefers reduced motion.
+Replace this MP4 to update the hero background video.
+
+### Clinical services and About
+
+The homepage About section includes a patient-friendly explanation of oral
+oncology, linked to the National Cancer Institute. Service videos play silently
+only while a mouse hovers over their card and pause on pointer leave. They remain
+still on touch devices, with reduced motion enabled, and while booking is open.
+Closing booking does not automatically restart service videos.
+
+### Google Workspace booking
+
+Each doctor has a `googleBookingUrl`. To enable live booking for a doctor:
+
+1. In Google Calendar, create an **Appointment schedule** for the doctor.
+2. Open it → **Share** → **Website embed**, and copy the iframe `src` URL
+   (`https://calendar.google.com/calendar/appointments/schedules/...`).
+3. Paste it into that doctor's `googleBookingUrl`.
+
+Doctors with an empty URL use the request form. The visitor must send the
+prepared Gmail draft to enquire; a calendar event alone is not a booking.
+
+### Emergency number
+
+Set `EMERGENCY_PHONE` to replace the header's non-clickable, pending placeholder with a call link and show the footer number.
+
 ## Hostinger deployment
 
 This project is configured for static export deployment.
@@ -24,6 +78,7 @@ If needed, you can run each step separately:
 
 ```bash
 npm run build
+npm test
 npm run hostinger:check
 node scripts/make-hostinger-package.mjs
 ```

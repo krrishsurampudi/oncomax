@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Sora } from "next/font/google";
+import { BookingProvider } from "../components/booking-provider";
+import { SiteFooter, SiteHeader } from "../components/site-chrome";
+import { SITE_URL } from "../config/site";
 import "./globals.css";
 
 const headingFont = Sora({
@@ -18,7 +21,7 @@ export const metadata: Metadata = {
   title: "ONCOMAX | Maxillofacial Surgery and Oral Oncology Center",
   description:
     "ONCOMAX is a premier center in Hyderabad for maxillofacial trauma, oral oncology, and head and neck oncology surgery with precision-led, patient-first care.",
-  metadataBase: new URL("https://oncomax.in"),
+  metadataBase: new URL(SITE_URL),
   keywords: [
     "ONCOMAX",
     "Maxillofacial Surgery Hyderabad",
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
     title: "ONCOMAX Hyderabad",
     description:
       "Advanced maxillofacial and oral oncology interventions under one integrated surgical team.",
-    url: "https://oncomax.in",
+    url: SITE_URL,
     siteName: "ONCOMAX",
     type: "website",
   },
@@ -48,7 +51,13 @@ export default function RootLayout({
       className={`${headingFont.variable} ${bodyFont.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-[#0B0F19] text-slate-100 antialiased">{children}</body>
+      <body className="antialiased">
+        <BookingProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </BookingProvider>
+      </body>
     </html>
   );
 }

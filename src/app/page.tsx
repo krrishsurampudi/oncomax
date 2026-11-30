@@ -9,6 +9,9 @@ import { useEffect, useRef, useState } from "react";
 import { useBooking } from "../components/booking-provider";
 import { doctors } from "../config/site";
 
+// Bump when replacing a video file so browsers don't keep showing the cached copy.
+const VIDEO_VERSION = "20261130";
+
 type Service = {
   title: string;
   description: string;
@@ -27,7 +30,7 @@ const services: Service[] = [
       "Tumor-board aligned oral cancer planning",
       "Integrated follow-up protocol",
     ],
-    video: "/videos/onco-mapping.mp4",
+    video: `/videos/onco-mapping.mp4?v=${VIDEO_VERSION}`,
   },
   {
     title: "Facial Trauma and Fracture Repair",
@@ -38,7 +41,7 @@ const services: Service[] = [
       "Nerve-preserving fixation pathways",
       "Post-trauma facial function restoration",
     ],
-    video: "/videos/fracture-repair.mp4",
+    video: `/videos/fracture-repair.mp4?v=${VIDEO_VERSION}`,
   },
   {
     title: "Facial Reconstruction",
@@ -200,7 +203,7 @@ export default function Home() {
           <video
             ref={heroVideoRef}
             className="absolute inset-0 z-0 h-full w-full object-cover object-center"
-            src="/videos/hero-oncomax.mp4"
+            src={`/videos/hero-oncomax.mp4?v=${VIDEO_VERSION}`}
             muted
             loop
             playsInline

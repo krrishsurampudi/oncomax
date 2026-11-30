@@ -397,40 +397,40 @@ export default function Home() {
                 return (
                   <article
                     key={doctor.name}
-                    className="flex flex-col overflow-hidden rounded-3xl border border-[#e5e5e7] bg-white"
+                    className="flex flex-row overflow-hidden rounded-3xl border border-[#e5e5e7] bg-white sm:flex-col"
                   >
                     {doctor.image ? (
-                      <div className="h-48 overflow-hidden bg-[#e8e8ed]">
+                      <div className="relative min-h-[11rem] w-24 shrink-0 self-stretch overflow-hidden bg-[#e8e8ed] sm:aspect-[4/3] sm:h-auto sm:min-h-0 sm:w-full sm:self-auto lg:aspect-auto lg:h-48">
                         <img
                           src={doctor.image}
                           alt={`Portrait of ${doctor.name}`}
                           width={doctor.imageWidth || 768}
                           height={doctor.imageHeight || 1024}
                           loading="lazy"
-                          className={`h-full w-full object-cover ${doctor.imageFraming === "head-and-shoulders" ? "object-[center_10%]" : "object-[center_30%]"}`}
+                          className={`absolute inset-0 h-full w-full object-cover ${doctor.imageFraming === "head-and-shoulders" ? "object-[center_8%] sm:object-[center_10%]" : "object-[center_22%] sm:object-[center_15%] lg:object-[center_30%]"}`}
                         />
                       </div>
                     ) : (
-                      <div className="flex min-h-48 items-center justify-center bg-gradient-to-br from-[#102234] via-[#183b51] to-[#806025] p-8">
+                      <div className="flex min-h-[11rem] w-24 shrink-0 self-stretch items-center justify-center bg-gradient-to-br from-[#102234] via-[#183b51] to-[#806025] p-2 sm:aspect-[4/3] sm:min-h-0 sm:w-full sm:self-auto sm:p-8 lg:aspect-auto lg:h-48">
                         <div
                           aria-hidden="true"
-                          className="grid h-28 w-28 place-items-center rounded-full border border-white/40 bg-white/10 text-3xl font-semibold tracking-wide text-white shadow-xl backdrop-blur-sm"
+                          className="grid h-16 w-16 place-items-center rounded-full border border-white/40 bg-white/10 text-xl font-semibold tracking-wide text-white shadow-xl backdrop-blur-sm sm:h-28 sm:w-28 sm:text-3xl"
                         >
                           {initials}
                         </div>
                       </div>
                     )}
-                    <div className="flex flex-1 flex-col p-6">
+                    <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
                       <h3 className="text-lg font-semibold leading-snug text-[#1d1d1f]">
                         {doctor.name}
                       </h3>
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#515154]">
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-[#515154] sm:mt-3">
                         {doctor.profile}
                       </p>
                       {doctor.profileHref ? (
                         <a
                           href={doctor.profileHref}
-                          className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0066cc] hover:underline"
+                          className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#0066cc] hover:underline sm:mt-4"
                         >
                           View profile <span className="sr-only">for {doctor.name}</span>
                           <ChevronRight aria-hidden="true" className="h-4 w-4" />
@@ -439,7 +439,7 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => openBooking(doctor.name)}
-                        className="pill-btn mt-6 inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold"
+                        className="pill-btn mt-4 inline-flex w-full items-center justify-center gap-1 whitespace-nowrap px-2 py-2.5 text-xs font-semibold sm:mt-6 sm:gap-2 sm:px-4 sm:text-sm"
                       >
                         Book a consultation
                         <ChevronRight className="h-4 w-4" />

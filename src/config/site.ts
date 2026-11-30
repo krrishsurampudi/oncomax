@@ -53,7 +53,7 @@ export const drArvind = {
 
 export const drKarthik = {
   name: "Dr. Karthik",
-  profile: "Jr Consultant - Head and Neck Oncology & Maxillofacial Surgery",
+  profile: "Consultant - Head and Neck Oncology & Maxillofacial Surgery",
   profileHref: "/doctors/dr-karthik/",
   image: "/images/dr-karthik.webp",
   imageWidth: 768,

@@ -275,7 +275,7 @@ test("Dr. Karthik's profile includes verified training and omits unverified deta
   const profile = await readFile(karthikFile, "utf8");
   assert.ok(profile.includes(`rel="canonical" href="${karthikCanonicalUrl}"`));
   assert.match(profile, /Team ONCOMAX \| Oral Oncology/);
-  assert.match(profile, /Jr Consultant - Head and Neck Oncology &amp; Maxillofacial Surgery/);
+  assert.match(profile, /Consultant - Head and Neck Oncology &amp; Maxillofacial Surgery/);
   assert.match(profile, /Advanced Specialization in Oral Oncology/);
   assert.match(profile, /SVS Institute of Dental Sciences/);
   assert.match(profile, /Kidwai Memorial Institute of Oncology/);

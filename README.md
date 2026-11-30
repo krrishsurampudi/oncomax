@@ -34,9 +34,10 @@ Replace this MP4 to update the hero background video.
 
 The homepage About section includes a patient-friendly explanation of oral
 oncology, linked to the National Cancer Institute. Service videos play silently
-only while a mouse hovers over their card and pause on pointer leave. They remain
-still on touch devices, with reduced motion enabled, and while booking is open.
-Closing booking does not automatically restart service videos.
+while a mouse hovers over their card and pause when the mouse leaves. Touch
+devices and visitors who prefer reduced motion get native video controls for
+manual playback instead of automatic playback. Opening booking pauses service
+videos; closing it does not automatically restart them.
 
 ### Google Workspace booking
 
@@ -53,6 +54,8 @@ prepared Gmail draft to enquire; a calendar event alone is not a booking.
 ### Emergency number
 
 Set `EMERGENCY_PHONE` to replace the header's non-clickable, pending placeholder with a call link and show the footer number.
+The header is transparent at the top and uses a translucent backdrop while
+scrolling so navigation stays readable.
 
 ## Hostinger deployment
 

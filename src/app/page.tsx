@@ -160,14 +160,24 @@ export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const serviceMediaRef = useRef<HTMLDivElement | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean | null>(null);
+  const [hasTouchInput, setHasTouchInput] = useState(false);
+  const showServiceVideoControls = hasTouchInput || prefersReducedMotion === true;
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setPrefersReducedMotion(preference.matches);
+    const touchInput = window.matchMedia("(any-pointer: coarse), (hover: none)");
+    const updatePreference = () => {
+      setPrefersReducedMotion(preference.matches);
+      setHasTouchInput(touchInput.matches);
+    };
 
     updatePreference();
     preference.addEventListener("change", updatePreference);
-    return () => preference.removeEventListener("change", updatePreference);
+    touchInput.addEventListener("change", updatePreference);
+    return () => {
+      preference.removeEventListener("change", updatePreference);
+      touchInput.removeEventListener("change", updatePreference);
+    };
   }, []);
 
   useEffect(() => {
@@ -218,15 +228,9 @@ export default function Home() {
           <div
             className="relative z-10 mx-auto flex min-h-[100svh] w-[min(1000px,92vw)] flex-col items-center justify-center pb-16 pt-24 text-center"
           >
-            <p
-              data-hero-rise="0"
-              className="text-sm font-semibold uppercase tracking-[0.22em] text-[#515154]"
-            >
-              ONCOMAX Hyderabad
-            </p>
             <h1
               data-hero-rise="0.08"
-              className="mt-4 text-[clamp(1.75rem,8vw,2.6rem)] font-semibold leading-[1.04] tracking-tight text-[#1d1d1f] sm:text-6xl lg:text-[5.25rem]"
+              className="text-[clamp(1.75rem,8vw,2.6rem)] font-semibold leading-[1.04] tracking-tight text-[#1d1d1f] sm:text-6xl lg:text-[5.25rem]"
             >
               Precision surgery.
               <br />
@@ -284,7 +288,11 @@ export default function Home() {
                       console.warn("Unable to play ONCOMAX service video:", error);
                     });
                   }}
-                  onPointerLeave={(event) => event.currentTarget.querySelector("video")?.pause()}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse") {
+                      event.currentTarget.querySelector("video")?.pause();
+                    }
+                  }}
                 >
                   <div className="aspect-[16/10] overflow-hidden bg-[#081421] md:aspect-[16/9]">
                     {service.video ? (
@@ -294,9 +302,11 @@ export default function Home() {
                         muted
                         loop
                         playsInline
+                        controls={showServiceVideoControls}
                         preload="metadata"
-                        aria-hidden="true"
-                        tabIndex={-1}
+                        aria-hidden={!showServiceVideoControls}
+                        aria-label={`${service.title} video`}
+                        tabIndex={showServiceVideoControls ? 0 : -1}
                       />
                     ) : service.image ? (
                       <img

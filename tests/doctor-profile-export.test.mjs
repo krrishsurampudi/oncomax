@@ -21,6 +21,17 @@ function visibleText(html) {
   return html.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<[^>]*>/g, " ");
 }
 
+test("the homepage hero omits the location label and retains its headline and actions", async () => {
+  const home = await readFile(join(output, "index.html"), "utf8");
+  const hero = home.match(/<main\b[^>]*>\s*<section\b[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero, "homepage hero should be present");
+  const text = visibleText(hero);
+  assert.doesNotMatch(text, /ONCOMAX\s+Hyderabad/);
+  assert.match(text, /Precision surgery\.[\s\S]*Compassionate care\./);
+  assert.match(text, /Book an appointment/);
+  assert.match(text, /Explore services/);
+});
+
 test("the header shows an emergency contact without a placeholder call link", async () => {
   for (const file of [join(output, "index.html"), profileFile]) {
     const html = await readFile(file, "utf8");
@@ -35,6 +46,17 @@ test("the header shows an emergency contact without a placeholder call link", as
     } else {
       assert.match(header, /href="tel:\+?\d+/);
     }
+  }
+});
+
+test("the footer keeps contact details without a consultation button", async () => {
+  for (const file of [join(output, "index.html"), profileFile]) {
+    const html = await readFile(file, "utf8");
+    const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, "site footer should be present");
+    assert.doesNotMatch(visibleText(footer), /Book Consultation/i);
+    assert.match(footer, /aria-label="Footer navigation"/);
+    assert.match(visibleText(footer), /Hyderabad, Telangana/);
   }
 });
 
